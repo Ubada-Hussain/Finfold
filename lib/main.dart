@@ -1,9 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'core/constants/app_colors.dart';
-import 'features/business/presentation/pages/business_dashboard.dart';
+import 'features/business/presentation/pages/company_dashboard_page.dart';
+import 'features/business/presentation/providers/business_provider.dart';
 
 void main() {
-  runApp(const FinfoldApp());
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => BusinessProvider()),
+      ],
+      child: const FinfoldApp(),
+    ),
+  );
 }
 
 class FinfoldApp extends StatelessWidget {
@@ -16,10 +25,13 @@ class FinfoldApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         scaffoldBackgroundColor: AppColors.background,
-        colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primary),
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: AppColors.primary,
+          surface: AppColors.surface,
+        ),
         useMaterial3: true,
       ),
-      home: const BusinessDashboard(),
+      home: const CompanyDashboardPage(),
     );
   }
 }
