@@ -1,1 +1,1 @@
-# Finfold-Personal-Business-Finance-Tracker-
+# Finfold- finance tracker
